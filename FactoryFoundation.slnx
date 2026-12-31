@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="samples/FactoryFoundation.Samples/FactoryFoundation.Samples.csproj" />
   <Project Path="source/FactoryFoundation/FactoryFoundation.csproj" />
   <Project Path="tests/FactoryFoundation.Tests/FactoryFoundation.Tests.csproj" />
 </Solution>
