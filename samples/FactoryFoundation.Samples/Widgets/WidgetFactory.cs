@@ -13,34 +13,34 @@ namespace FactoryFoundation.Samples.Widgets
         ICanTranslate<CreateWidgetRequest, Widget>
     {
         /// <inheritdoc/>
-        public Widget TranslateTo(CreateWidgetRequest initial)
+        public Widget TranslateTo(CreateWidgetRequest first)
         {
             var envelope = FactoryHelpers.TryCreateValidate(() => new Widget
             {
-                Name = initial.Name,
-                Cost = initial.Cost,
+                Name = first.Name,
+                Cost = first.Cost,
             });
 
             return envelope.IsInvalid ? Widget.Empty() : envelope.Entity;
         }
 
         /// <inheritdoc/>
-        WidgetResponse ICanTranslate<Widget, WidgetResponse>.TranslateTo(Widget initial)
+        WidgetResponse ICanTranslate<Widget, WidgetResponse>.TranslateTo(Widget first)
         {
             return new WidgetResponse
             {
-                Id = initial.Id,
-                Name = initial.Name,
-                Cost = initial.Cost,
+                Id = first.Id,
+                Name = first.Name,
+                Cost = first.Cost,
             };
         }
 
         /// <inheritdoc/>
-        CompactWidget ICanTranslate<Widget, CompactWidget>.TranslateTo(Widget initial)
+        CompactWidget ICanTranslate<Widget, CompactWidget>.TranslateTo(Widget first)
         {
             return new CompactWidget
             {
-                Summary = $"Widget is: {initial.Id} - {initial.Name} and costs: {initial.Cost}.",
+                Summary = $"Widget is: {first.Id} - {first.Name} and costs: {first.Cost}.",
             };
         }
     }
